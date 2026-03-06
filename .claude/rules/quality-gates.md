@@ -1,8 +1,8 @@
 ---
 paths:
   - "Slides/**/*.tex"
-  - "Quarto/**/*.qmd"
   - "scripts/**/*.R"
+  - "scripts/**/*.do"
 ---
 
 # Quality Gates & Scoring Rubrics
@@ -13,19 +13,21 @@ paths:
 - **90/100 = PR** -- ready for deployment
 - **95/100 = Excellence** -- aspirational
 
-## Quarto Slides (.qmd)
+## Stata Do-Files (.do)
 
 | Severity | Issue | Deduction |
 |----------|-------|-----------|
-| Critical | Compilation failure | -100 |
-| Critical | Equation overflow | -20 |
-| Critical | Broken citation | -15 |
-| Critical | Typo in equation | -10 |
-| Major | Text overflow | -5 |
-| Major | TikZ label overlap | -5 |
-| Major | Notation inconsistency | -3 |
-| Minor | Font size reduction | -1 per slide |
-| Minor | Long lines (>100 chars) | -1 (EXCEPT documented math formulas) |
+| Critical | Syntax error / file aborts | -100 |
+| Critical | Hardcoded absolute paths | -20 |
+| Critical | TWFE used for staggered DiD without justification | -20 |
+| Critical | Missing `vce(cluster)` where treatment is clustered | -15 |
+| Major | Missing `set seed` | -10 |
+| Major | No first-stage diagnostics for IV/shift-share | -10 |
+| Major | Singletons not dropped in HDFE | -5 |
+| Major | Tables not exported to LaTeX | -5 |
+| Minor | Missing `version` pin | -2 |
+| Minor | Missing `set more off` or `clear all` | -2 |
+| Minor | Globals not used for paths | -2 |
 
 ## R Scripts (.R)
 
@@ -58,10 +60,10 @@ Save to `quality_reports/merges/YYYY-MM-DD_[branch-name].md`.
 
 ## Tolerance Thresholds (Research)
 
-<!-- Customize for your domain -->
+Applied microeconomics defaults (regression tables, DiD, shift-share):
 
 | Quantity | Tolerance | Rationale |
 |----------|-----------|-----------|
-| Point estimates | [e.g., 1e-6] | [Numerical precision] |
-| Standard errors | [e.g., 1e-4] | [MC variability] |
-| Coverage rates | [e.g., +/- 0.01] | [MC with B reps] |
+| Point estimates | < 0.001 | Tight for published regression tables |
+| Standard errors | < 0.005 | Accounts for minor numerical differences |
+| Coverage rates | +/- 0.01 | Monte Carlo variability at B ≥ 999 reps |

@@ -70,3 +70,17 @@ When a mistake is corrected, append a `[LEARN:category]` entry below.
 [LEARN:meta] Dogfooding principles must be enforced: plan-first, spec-then-plan, quality gates, session logs → we follow our own guide.
 
 [LEARN:meta] Template development work (building infrastructure, docs) doesn't create session logs in quality_reports/ → those are for user work (slides, analysis), not meta-work. Keeps template clean for users who fork.
+
+## User Profile: USI Lugano (Academic Portfolio)
+
+[LEARN:user] Institution: USI Lugano. Project: Academic Portfolio (applied microeconomics).
+
+[LEARN:user] Primary tools: Beamer (slides), Stata (primary analysis), R (beginner), Python (beginner). No Quarto/RevealJS.
+
+[LEARN:user] Research domain: applied microeconomics — gender, political economy, labor economics.
+
+[LEARN:user] Primary methods: DiD (staggered), shift-share instruments (Bartik). Use `csdid` (Stata) / `did` (R) for staggered DiD; `ssaggregate` for shift-share.
+
+[LEARN:user] Slides: Beamer is the single authoritative artifact. No Quarto derivation. Remove Quarto-related skills from recommendations.
+
+[LEARN:user] Rigor preference: structured, publication-ready outputs. Regression tables via `esttab` → LaTeX.
