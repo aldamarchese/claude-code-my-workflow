@@ -151,3 +151,21 @@ Check git log and quality_reports/plans/ for current state.
 ---
 **Context compaction (auto) at 23:48**
 Check git log and quality_reports/plans/ for current state.
+
+---
+**2026-03-06 — USI Lugano portfolio setup (merged PR #1)**
+
+New user onboarding: configured workflow for Alda Marchese (USI Lugano, applied microeconomics).
+
+| Action | Detail |
+|--------|--------|
+| `CLAUDE.md` | Filled all placeholders — Academic Portfolio, USI Lugano, Beamer-only, updated folder structure |
+| `stata-conventions.md` | Created new rule: reproducibility, DiD (`csdid`), shift-share (`ssaggregate`), `reghdfe`, `esttab`, pitfalls checklist |
+| `r-code-conventions.md` | USI palette (`#C8102E`), applied micro pitfalls (DiD, shift-share, `fixest`) |
+| `quality-gates.md` | Added Stata rubric, tolerance thresholds, scoped to `.do` files |
+| `replication-protocol.md` | Expanded Stata→R table: DiD, shift-share, IV, HDFE |
+| `MEMORY.md` | User profile saved: Stata primary, R/Python beginner, DiD + shift-share methods |
+| `protect-files.sh` | Fixed: now outputs JSON body on stdout so Claude receives blocking reason |
+| Rule counts | Fixed stale 18→19 across README, guide QMD, guide HTML, docs/index.html |
+| `quality_reports/replications/` | Created missing directory referenced by replication rules |
+| Deep audit | Round 1 clean — 12 genuine bugs found and fixed, 10 false alarms discarded |
