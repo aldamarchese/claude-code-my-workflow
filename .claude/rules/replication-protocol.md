@@ -26,7 +26,7 @@ Before writing any R code:
 | Main ATT | Table 2, Col 3 | -1.632 | (0.584) | Primary specification |
 ```
 
-- [ ] Store targets in `quality_reports/LectureNN_replication_targets.md` or as RDS
+- [ ] Store targets in `quality_reports/replications/YYYY-MM-DD_[paper]_targets.md` or as RDS
 
 ---
 
@@ -39,14 +39,17 @@ Before writing any R code:
 
 ### Stata to R Translation Pitfalls
 
-<!-- Customize: Add pitfalls specific to your field -->
-
 | Stata | R | Trap |
 |-------|---|------|
-| `reg y x, cluster(id)` | `feols(y ~ x, cluster = ~id)` | Stata clusters df-adjust differently from some R packages |
+| `reg y x, cluster(id)` | `feols(y ~ x, cluster = ~id)` | Stata df-adjusts SEs by default; `feols` matches this, but check |
 | `areg y x, absorb(id)` | `feols(y ~ x \| id)` | Check demeaning method matches |
-| `probit` for PS | `glm(family=binomial(link="probit"))` | R default logit != Stata default in some commands |
+| `probit` for PS | `glm(family=binomial(link="probit"))` | R default is logit; must specify probit link |
 | `bootstrap, reps(999)` | Depends on method | Match seed, reps, and bootstrap type exactly |
+| `csdid` (Callaway-Sant'Anna) | `did::att_gt()` | Different default control groups; `notyet` vs `nevertreated` |
+| `did_imputation` (Borusyak et al.) | `didimputation::did_imputation()` | Check pre-trend horizon and SE method |
+| `ssaggregate` (Bartik) | `ssaggregate` (R port) or manual | Rotemberg weight formula differs; verify against paper |
+| `ivreg2` (IV/2SLS) | `ivreg2r::ivreg2()` or `fixest::feols(... \| 0 \| x ~ z)` | Kleibergen-Paap F-stat only from `ivreg2`; `feols` gives Wald F |
+| `reghdfe` (HDFE) | `fixest::feols()` | Both demean; check singleton treatment matches `dropsingleton` |
 
 ---
 
@@ -68,7 +71,7 @@ Before writing any R code:
 
 ### Replication Report
 
-Save to `quality_reports/LectureNN_replication_report.md`:
+Save to `quality_reports/replications/YYYY-MM-DD_[paper]_report.md`:
 
 ```markdown
 # Replication Report: [Paper Author (Year)]

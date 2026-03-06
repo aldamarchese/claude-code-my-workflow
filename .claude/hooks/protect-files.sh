@@ -27,7 +27,7 @@ PROTECTED_PATTERNS=(
 BASENAME=$(basename "$FILE")
 for PATTERN in "${PROTECTED_PATTERNS[@]}"; do
   if [[ "$BASENAME" == "$PATTERN" ]]; then
-    echo "Protected file: $BASENAME. Edit manually or remove protection in .claude/hooks/protect-files.sh" >&2
+    echo "{\"decision\": \"block\", \"reason\": \"Protected file: $BASENAME. Edit manually or remove protection in .claude/hooks/protect-files.sh\"}"
     exit 2
   fi
 done

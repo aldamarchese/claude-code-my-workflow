@@ -1,8 +1,6 @@
 ---
 paths:
   - "**/*.R"
-  - "Figures/**/*.R"
-  - "scripts/**/*.R"
 ---
 
 # R Code Standards
@@ -34,12 +32,12 @@ paths:
 ## 4. Visual Identity
 
 ```r
-# --- Your institutional palette ---
-primary_blue  <- "#012169"
-primary_gold  <- "#f2a900"
-accent_gray   <- "#525252"
+# --- USI Lugano palette ---
+primary_red    <- "#C8102E"
+primary_dark   <- "#1A1A1A"
+accent_gray    <- "#6B6B6B"
 positive_green <- "#15803d"
-negative_red  <- "#b91c1c"
+negative_red   <- "#b91c1c"
 ```
 
 ### Custom Theme
@@ -47,7 +45,7 @@ negative_red  <- "#b91c1c"
 theme_custom <- function(base_size = 14) {
   theme_minimal(base_size = base_size) +
     theme(
-      plot.title = element_text(face = "bold", color = primary_blue),
+      plot.title = element_text(face = "bold", color = primary_red),
       legend.position = "bottom"
     )
 }
@@ -68,11 +66,15 @@ saveRDS(result, file.path(out_dir, "descriptive_name.rds"))
 
 ## 6. Common Pitfalls
 
-<!-- Add your field-specific pitfalls here -->
 | Pitfall | Impact | Prevention |
 |---------|--------|------------|
 | Missing `bg = "transparent"` | White boxes on slides | Always include in ggsave() |
 | Hardcoded paths | Breaks on other machines | Use relative paths |
+| TWFE with staggered treatment | Biased ATT estimates | Use `did` (CS) or `didimputation` package |
+| Wrong DiD SE clustering | Under/over-rejection | Cluster at treatment unit (use `feols(..., cluster=~id)`) |
+| Shift-share: weak first stage | Invalid IV inference | Check F-stat; use `ivreg2` for Kleibergen-Paap |
+| Shift-share: no Rotemberg weights | Can't assess plausibility | Compute with `ssaggregate` or manually |
+| `lm()` vs `feols()` for FE | `lm()` absorbs dummies, very slow | Always use `fixest::feols()` for FE models |
 
 ## 7. Line Length & Mathematical Exceptions
 
